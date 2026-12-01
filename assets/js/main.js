@@ -10,7 +10,6 @@ const translations = {
     jobs: "Find a Job",
     staff: "Find Staff",
     free: "Registration will be free for job seekers.",
-    jobsNotice: "Job seeker registration will open when HorecaMatch launches in Curaçao. Registration will be free.",
     staffNotice: "Employer registration will open when HorecaMatch launches in Curaçao.",
     title: "HorecaMatch | Hospitality recruitment in Curaçao",
     description: "HorecaMatch is coming soon to Curaçao, connecting hospitality job seekers with local employers. Registration will be free for job seekers.",
@@ -24,7 +23,6 @@ const translations = {
     jobs: "Vind een baan",
     staff: "Vind personeel",
     free: "Registreren is straks gratis voor werkzoekenden.",
-    jobsNotice: "Werkzoekenden kunnen zich gratis registreren zodra HorecaMatch op Curaçao van start gaat.",
     staffNotice: "Werkgevers kunnen zich registreren zodra HorecaMatch op Curaçao van start gaat.",
     title: "HorecaMatch | Horecapersoneel werven op Curaçao",
     description: "HorecaMatch brengt binnenkort werkzoekenden in de horeca en lokale werkgevers op Curaçao samen. Registreren is straks gratis voor werkzoekenden.",
@@ -38,7 +36,6 @@ const translations = {
     jobs: "Encuentra trabajo",
     staff: "Encuentra personal",
     free: "El registro será gratuito para quienes buscan trabajo.",
-    jobsNotice: "Podrás registrarte gratis para buscar trabajo cuando HorecaMatch se lance en Curazao.",
     staffNotice: "El registro para empleadores se abrirá cuando HorecaMatch se lance en Curazao.",
     title: "HorecaMatch | Empleo en hostelería en Curazao",
     description: "HorecaMatch conectará pronto a quienes buscan trabajo en hostelería con empleadores locales en Curazao. El registro será gratuito para quienes buscan trabajo.",
@@ -52,7 +49,6 @@ const translations = {
     jobs: "Haña un trabou",
     staff: "Haña personal",
     free: "Registrashon lo ta gratis pa hende ku ta buska trabou.",
-    jobsNotice: "Ora HorecaMatch kuminsá na Kòrsou, hende ku ta buska trabou por registrá gratis.",
     staffNotice: "Dunadó di trabou por registrá ora HorecaMatch kuminsá na Kòrsou.",
     title: "HorecaMatch | Trabou den hospitalidat na Kòrsou",
     description: "Pronto HorecaMatch lo konektá hende ku ta buska trabou den hospitalidat ku dunadó di trabou lokal na Kòrsou. Registrashon lo ta gratis pa hende ku ta buska trabou.",
@@ -74,7 +70,6 @@ function updateNotice() {
 
 function updateLanguage() {
   const translation = translations[language.value];
-  document.documentElement.lang = language.value;
   document.title = translation.title;
   socialTitle.content = translation.title;
   for (const description of descriptions) {
@@ -86,8 +81,7 @@ function updateLanguage() {
   updateNotice();
 }
 
-language.value = "en";
-language.addEventListener("change", updateLanguage);
+initializeLanguage(language, updateLanguage);
 
 for (const button of document.querySelectorAll("[data-action]")) {
   button.addEventListener("click", () => {
@@ -96,5 +90,4 @@ for (const button of document.querySelectorAll("[data-action]")) {
   });
 }
 
-document.querySelector(".language").hidden = false;
 document.querySelector(".actions").hidden = false;

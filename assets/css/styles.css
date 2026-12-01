@@ -143,7 +143,7 @@ h1 span {
   margin-inline: auto;
 }
 
-.actions button {
+.actions :is(a, button) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -158,6 +158,7 @@ h1 span {
   font-weight: 800;
   line-height: 1.2;
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -261,7 +262,7 @@ h1 span {
     gap: 1.1rem;
   }
 
-  .actions button {
+  .actions :is(a, button) {
     min-height: 5.25rem;
   }
 }
