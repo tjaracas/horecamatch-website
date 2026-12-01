@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05264d">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+  <title>Employer pre-registration | HorecaMatch</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/registration.css">
+  <script src="assets/js/language.js" defer></script>
+  <script src="assets/js/registration-copy.js" defer></script>
+  <script src="assets/js/employer-copy.js" defer></script>
+  <script src="assets/js/registration.js" defer></script>
+</head>
+<body>
+  <header class="registration-header">
+    <a href="./index.html" class="back" data-language-link data-copy="back">← Back to home</a>
+    <div class="language" hidden>
+      <label for="language" data-copy="language">Language</label>
+      <select id="language" autocomplete="off">
+        <option value="en" lang="en" selected>English</option>
+        <option value="nl" lang="nl">Nederlands</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pap" lang="pap">Papiamentu</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="registration">
+    <div class="brand">
+      <img class="emblem" src="assets/images/brand-emblem.webp" alt="" width="678" height="200">
+      <div class="wordmark">Horeca<span>Match</span></div>
+    </div>
+    <h1 data-copy="heading">Employer pre-registration</h1>
+    <p class="registration-lead" data-copy="lead">Free pre-registration with no obligation</p>
+    <div class="registration-notice">
+      <strong data-copy="closed">Registration is not open yet.</strong>
+      <p data-copy="preview">Use sample details to preview the form. The site does not send or save your entries.</p>
+    </div>
+
+    <form id="registration-preview" autocomplete="off" novalidate hidden>
+      <p class="field-hint" data-copy="requiredHint">Fields marked * are required.</p>
+      <div class="field-grid">
+        <div>
+          <label for="companyName"><span data-copy="companyName">Company name</span> <span aria-hidden="true">*</span></label>
+          <input id="companyName" type="text" required>
+          <p class="field-error" id="companyName-error" hidden></p>
+        </div>
+        <div>
+          <label for="businessType"><span data-copy="businessType">Business type</span> <span aria-hidden="true">*</span></label>
+          <select id="businessType" required></select>
+          <p class="field-error" id="businessType-error" hidden></p>
+        </div>
+        <div>
+          <label for="firstName"><span data-copy="firstName">Contact person's first name</span> <span aria-hidden="true">*</span></label>
+          <input id="firstName" type="text" required>
+          <p class="field-error" id="firstName-error" hidden></p>
+        </div>
+        <div>
+          <label for="lastName"><span data-copy="lastName">Contact person's last name</span> <span aria-hidden="true">*</span></label>
+          <input id="lastName" type="text" required>
+          <p class="field-error" id="lastName-error" hidden></p>
+        </div>
+        <div>
+          <label for="whatsapp"><span data-copy="whatsapp">WhatsApp number</span> <span aria-hidden="true">*</span></label>
+          <input id="whatsapp" type="tel" value="+599" required aria-describedby="whatsapp-hint">
+          <p class="field-hint" id="whatsapp-hint" data-copy="phoneHint">Include the country code, for example +599 9 123 4567.</p>
+          <p class="field-error" id="whatsapp-error" hidden></p>
+        </div>
+        <div>
+          <label for="email"><span data-copy="email">Business email</span> <span aria-hidden="true">*</span></label>
+          <input id="email" type="email" spellcheck="false" autocapitalize="none" required>
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+        <div>
+          <label for="location"><span data-copy="location">Business location</span> <span aria-hidden="true">*</span></label>
+          <input id="location" type="text" required>
+          <p class="field-error" id="location-error" hidden></p>
+        </div>
+        <div>
+          <label for="employeeCount"><span data-copy="employeeCount">Number of employees</span> <span aria-hidden="true">*</span></label>
+          <select id="employeeCount" required></select>
+          <p class="field-error" id="employeeCount-error" hidden></p>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend><span data-copy="positions">Positions you are looking for</span> <span aria-hidden="true">*</span></legend>
+        <p class="field-hint" id="positions-hint" data-copy="positionsHint">Select at least one position.</p>
+        <div id="positions" class="position-grid"></div>
+        <p class="field-error" id="positions-error" hidden></p>
+      </fieldset>
+
+      <div class="field-grid preferences">
+        <div>
+          <label for="urgency"><span data-copy="urgency">Recruitment urgency</span> <span aria-hidden="true">*</span></label>
+          <select id="urgency" required></select>
+          <p class="field-error" id="urgency-error" hidden></p>
+        </div>
+        <div>
+          <label for="communicationLanguage"><span data-copy="communicationLanguage">Preferred communication language</span> <span aria-hidden="true">*</span></label>
+          <select id="communicationLanguage" required></select>
+          <p class="field-error" id="communicationLanguage-error" hidden></p>
+        </div>
+        <div>
+          <label for="website" data-copy="website">Company website (optional)</label>
+          <input id="website" type="url" spellcheck="false" autocapitalize="none" aria-describedby="website-hint">
+          <p class="field-hint" id="website-hint" data-copy="websiteHint">Include https:// or http://.</p>
+          <p class="field-error" id="website-error" hidden></p>
+        </div>
+      </div>
+
+      <button type="button" id="check-preview" data-copy="check">Check sample entries</button>
+      <p class="preview-feedback" role="status" aria-atomic="true"></p>
+    </form>
+  </main>
+</body>
+</html>

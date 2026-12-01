@@ -10,7 +10,6 @@ const translations = {
     jobs: "Find a Job",
     staff: "Find Staff",
     free: "Registration will be free for job seekers.",
-    staffNotice: "Employer registration will open when HorecaMatch launches in Curaçao.",
     title: "HorecaMatch | Hospitality recruitment in Curaçao",
     description: "HorecaMatch is coming soon to Curaçao, connecting hospitality job seekers with local employers. Registration will be free for job seekers.",
   },
@@ -23,7 +22,6 @@ const translations = {
     jobs: "Vind een baan",
     staff: "Vind personeel",
     free: "Registreren is straks gratis voor werkzoekenden.",
-    staffNotice: "Werkgevers kunnen zich registreren zodra HorecaMatch op Curaçao van start gaat.",
     title: "HorecaMatch | Horecapersoneel werven op Curaçao",
     description: "HorecaMatch brengt binnenkort werkzoekenden in de horeca en lokale werkgevers op Curaçao samen. Registreren is straks gratis voor werkzoekenden.",
   },
@@ -36,7 +34,6 @@ const translations = {
     jobs: "Encuentra trabajo",
     staff: "Encuentra personal",
     free: "El registro será gratuito para quienes buscan trabajo.",
-    staffNotice: "El registro para empleadores se abrirá cuando HorecaMatch se lance en Curazao.",
     title: "HorecaMatch | Empleo en hostelería en Curazao",
     description: "HorecaMatch conectará pronto a quienes buscan trabajo en hostelería con empleadores locales en Curazao. El registro será gratuito para quienes buscan trabajo.",
   },
@@ -49,7 +46,6 @@ const translations = {
     jobs: "Haña un trabou",
     staff: "Haña personal",
     free: "Registrashon lo ta gratis pa hende ku ta buska trabou.",
-    staffNotice: "Dunadó di trabou por registrá ora HorecaMatch kuminsá na Kòrsou.",
     title: "HorecaMatch | Trabou den hospitalidat na Kòrsou",
     description: "Pronto HorecaMatch lo konektá hende ku ta buska trabou den hospitalidat ku dunadó di trabou lokal na Kòrsou. Registrashon lo ta gratis pa hende ku ta buska trabou.",
   },
@@ -59,15 +55,6 @@ const language = document.querySelector("#language");
 const copy = document.querySelectorAll("[data-copy]");
 const descriptions = document.querySelectorAll('meta[name="description"], meta[property="og:description"]');
 const socialTitle = document.querySelector('meta[property="og:title"]');
-const notice = document.querySelector(".notice");
-let activeAction;
-
-function updateNotice() {
-  if (activeAction) {
-    notice.textContent = translations[language.value][activeAction];
-  }
-}
-
 function updateLanguage() {
   const translation = translations[language.value];
   document.title = translation.title;
@@ -78,16 +65,8 @@ function updateLanguage() {
   for (const element of copy) {
     element.textContent = translation[element.dataset.copy];
   }
-  updateNotice();
 }
 
 initializeLanguage(language, updateLanguage);
-
-for (const button of document.querySelectorAll("[data-action]")) {
-  button.addEventListener("click", () => {
-    activeAction = button.dataset.action;
-    updateNotice();
-  });
-}
 
 document.querySelector(".actions").hidden = false;

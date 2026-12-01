@@ -1,20 +1,28 @@
 "use strict";
 
-const optionValues = {
+const sharedOptions = {
   positions: ["chef_cook", "sushi_chef", "kitchen_assistant", "dishwasher", "waiter", "bartender", "barista", "runner", "cashier", "host", "restaurant_manager", "supervisor", "housekeeping", "other"],
-  experience: ["none", "under_1_year", "1_to_3_years", "3_to_5_years", "over_5_years"],
-  availability: ["immediately", "within_2_weeks", "within_1_month", "flexible"],
-  employmentStatus: ["actively_looking", "employed_open", "unavailable"],
   communicationLanguage: ["en", "nl", "es", "pap"],
 };
 
+const jobSeekerPreview = {
+  fields: [
+    "firstName", "lastName", "whatsapp", "email", "positions",
+    "experience", "availability", "employmentStatus", "communicationLanguage",
+  ],
+  options: {
+    experience: ["none", "under_1_year", "1_to_3_years", "3_to_5_years", "over_5_years"],
+    availability: ["immediately", "within_2_weeks", "within_1_month", "flexible"],
+    employmentStatus: ["actively_looking", "employed_open", "unavailable"],
+  },
+};
+
+const preview = typeof employerPreview === "undefined" ? jobSeekerPreview : employerPreview;
+const optionValues = { ...sharedOptions, ...preview.options };
 const language = document.querySelector("#language");
 const form = document.querySelector("#registration-preview");
 const feedback = form.querySelector(".preview-feedback");
-const fields = [
-  "firstName", "lastName", "whatsapp", "email", "positions",
-  "experience", "availability", "employmentStatus", "communicationLanguage",
-].map((id) => document.getElementById(id));
+const fields = preview.fields.map((id) => document.getElementById(id));
 const positionInputs = [];
 const optionLabels = {};
 let feedbackKey;
@@ -46,8 +54,28 @@ for (const [group, values] of Object.entries(optionValues)) {
   }
 }
 
+function currentCopy() {
+  const base = registrationCopy[language.value];
+  const overrides = preview.copy?.[language.value];
+  return overrides
+    ? { ...base, ...overrides, options: { ...base.options, ...overrides.options } }
+    : base;
+}
+
+function isWebsiteAddress(value) {
+  if (!/^https?:\/\/[^/\s?#\\][^\s\\]*$/i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return Boolean(url.hostname && !url.username && !url.password);
+  } catch {
+    return false;
+  }
+}
+
 function fieldError(field) {
   switch (field.id) {
+    case "companyName":
+    case "location":
     case "firstName":
     case "lastName":
       return field.value.trim() ? "" : field.id + "Required";
@@ -58,7 +86,10 @@ function fieldError(field) {
       return /^\+[1-9]\d{6,14}$/.test(digits) ? "" : "phoneInvalid";
     }
     case "email":
+      if (field.required && !field.value.trim()) return "emailRequired";
       return field.validity.typeMismatch ? "emailInvalid" : "";
+    case "website":
+      return !field.value || isWebsiteAddress(field.value) ? "" : "websiteInvalid";
     case "positions":
       return positionInputs.some((checkbox) => checkbox.checked) ? "" : "positionRequired";
     default:
@@ -71,7 +102,7 @@ function showFieldError(field, key) {
   const controls = field.id === "positions" ? positionInputs : [field];
   for (const control of controls) {
     const descriptions = [];
-    if (field.id === "whatsapp") descriptions.push("whatsapp-hint");
+    if (field.id === "whatsapp" || field.id === "website") descriptions.push(field.id + "-hint");
     if (field.id === "positions" && !key) descriptions.push("positions-hint");
     if (key) {
       descriptions.push(error.id);
@@ -86,13 +117,13 @@ function showFieldError(field, key) {
       control.removeAttribute("aria-describedby");
     }
   }
-  error.textContent = key ? registrationCopy[language.value][key] : "";
+  error.textContent = key ? currentCopy()[key] : "";
   error.hidden = !key;
 }
 
 function showFeedback(key) {
   feedbackKey = key;
-  feedback.textContent = key ? registrationCopy[language.value][key] : "";
+  feedback.textContent = key ? currentCopy()[key] : "";
 }
 
 function checkPreview() {
@@ -107,7 +138,7 @@ function checkPreview() {
 }
 
 function updateLanguage() {
-  const copy = registrationCopy[language.value];
+  const copy = currentCopy();
   document.title = copy.heading + " | HorecaMatch";
   for (const element of document.querySelectorAll("[data-copy]")) {
     element.textContent = copy[element.dataset.copy];
