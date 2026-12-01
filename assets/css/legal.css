@@ -1,0 +1,141 @@
+.legal-footer {
+  padding: 1rem var(--gutter) 1.5rem;
+  color: var(--muted);
+}
+
+.legal-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.legal-footer a,
+.registration-acknowledgements a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.registration-acknowledgements > div + div {
+  margin-top: 0.5rem;
+}
+
+.consent-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.55rem;
+  border-radius: 0.5rem;
+  background: #0c355d;
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.consent-choice input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--orange);
+}
+
+.consent-choice input[aria-invalid="true"] {
+  outline: 2px solid #ffd0bc;
+  outline-offset: 2px;
+}
+
+.consent-choice input[aria-invalid="true"]:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.policy-draft {
+  padding: 0.75rem 1rem;
+  border-inline-start: 3px solid var(--orange);
+  background: #0c355d;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.policy-content,
+.policy-dialog-body {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.policy-content section,
+.policy-dialog-body section {
+  margin-block: 1.25rem;
+}
+
+.policy-content h2,
+.policy-dialog-body h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.125rem;
+}
+
+.policy-content section p,
+.policy-dialog-body section p {
+  margin: 0;
+}
+
+.policy-dialog {
+  width: min(calc(100% - 2rem), 44rem);
+  max-height: 85vh;
+  max-height: 85dvh;
+  padding: 0;
+  border: 1px solid #93aec9;
+  border-radius: 1rem;
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+}
+
+.policy-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-dialog::backdrop {
+  background: #00152bcc;
+}
+
+.policy-dialog-header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #527494;
+}
+
+.policy-dialog-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.policy-dialog-header button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--orange);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.policy-dialog-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem;
+}

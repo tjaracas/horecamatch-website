@@ -9,9 +9,14 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/registration.css">
+  <link rel="stylesheet" href="assets/css/legal.css">
+  <script src="assets/js/legal-labels.js" defer></script>
   <script src="assets/js/language.js" defer></script>
   <script src="assets/js/registration-copy.js" defer></script>
   <script src="assets/js/employer-copy.js" defer></script>
+  <script src="assets/js/privacy-copy.js" defer></script>
+  <script src="assets/js/terms-copy.js" defer></script>
+  <script src="assets/js/policy.js" defer></script>
   <script src="assets/js/registration.js" defer></script>
 </head>
 <body>
@@ -112,9 +117,50 @@
         </div>
       </div>
 
+      <fieldset class="registration-acknowledgements">
+        <legend data-legal-label="acknowledgements">Registration acknowledgements</legend>
+        <div>
+          <label class="consent-choice" for="privacyRead">
+            <input id="privacyRead" type="checkbox" required>
+            <span><span data-legal-label="privacyRead">I have read the Privacy Policy.</span> <span aria-hidden="true">*</span></span>
+          </label>
+          <a href="privacy.html" data-language-link data-policy-dialog="privacy" target="_blank" rel="noopener" data-legal-label="privacy">Privacy Policy</a>
+          <p class="field-error" id="privacyRead-error" hidden></p>
+        </div>
+        <div>
+          <label class="consent-choice" for="termsAccepted">
+            <input id="termsAccepted" type="checkbox" required>
+            <span><span data-legal-label="termsAccepted">I agree to the Terms of Service.</span> <span aria-hidden="true">*</span></span>
+          </label>
+          <a href="terms.html" data-language-link data-policy-dialog="terms" target="_blank" rel="noopener" data-legal-label="terms">Terms of Service</a>
+          <p class="field-error" id="termsAccepted-error" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-legal-label="marketing">Marketing (optional)</legend>
+        <label class="consent-choice" for="marketingConsent">
+          <input id="marketingConsent" type="checkbox">
+          <span data-legal-label="marketingConsent">I would like to receive HorecaMatch news, updates and promotional messages.</span>
+        </label>
+      </fieldset>
+
       <button type="button" id="check-preview" data-copy="check">Check sample entries</button>
       <p class="preview-feedback" role="status" aria-atomic="true"></p>
     </form>
   </main>
+  <footer class="legal-footer">
+    <nav aria-label="Legal information" data-legal-nav>
+      <a href="privacy.html" data-language-link data-legal-label="privacy" data-policy-dialog="privacy" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="terms.html" data-language-link data-legal-label="terms" data-policy-dialog="terms" target="_blank" rel="noopener">Terms of Service</a>
+    </nav>
+  </footer>
+  <dialog class="policy-dialog" id="policy-dialog" aria-labelledby="dialog-policy-title">
+    <div class="policy-dialog-header">
+      <h2 id="dialog-policy-title" tabindex="-1"></h2>
+      <button type="button" data-policy-close data-legal-label="close">Close policy</button>
+    </div>
+    <div class="policy-dialog-body" role="region" aria-labelledby="dialog-policy-title" tabindex="0"></div>
+  </dialog>
 </body>
 </html>

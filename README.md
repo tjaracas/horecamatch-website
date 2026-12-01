@@ -137,6 +137,107 @@ language values in `assets/js/registration.js`. These identifiers are independen
 of the interface language. The employer preview has no payment or credit flows.
 Registration remains disabled pending privacy, consent, and secure API integration.
 
+## Step 005 policy and acknowledgement previews
+
+The footer links to the [Privacy Policy](privacy.html) and [Terms of Service](terms.html).
+Both drafts are available in English, Dutch, Spanish, and Papiamentu. The interface
+keeps the selected language in `lang`. On registration previews, policy links
+open an in-page dialog so existing fields and checkbox choices remain intact.
+The links can also open the standalone policy in a separate tab.
+
+Both previews require an unchecked-by-default Privacy Policy acknowledgement and
+an unchecked-by-default Terms of Service acceptance when checking sample entries.
+Marketing opt-in is separate, unchecked by default, and optional. Reading or
+acknowledging the privacy policy is distinct from the legal basis for processing.
+The previews have no submission or persistence for these choices. The site
+blocks form submissions and script connections with `form-action 'none'` and
+`connect-src 'none'`.
+
+### Proposed versioned consent and acknowledgement contract
+
+For a future authenticated backend, model each action separately and attach
+it to an internal subject identifier. This example illustrates a proposed
+server-side audit event only. The current frontend does not build or send it.
+
+```json
+{
+  "schemaVersion": 1,
+  "eventId": "<server-generated event ID>",
+  "subjectId": "<internal account ID>",
+  "type": "privacy_acknowledged",
+  "privacyPolicyVersion": "<published privacy version>",
+  "termsVersion": "<published terms version>",
+  "consentLanguage": "pap",
+  "recordedAt": "<server-generated UTC timestamp>"
+}
+```
+
+- Record `privacy_acknowledged` and `terms_accepted` as distinct versioned
+  events. Require both actions for live registration against the versions
+  the user saw. Reject stale or unknown versions and let the user review updates.
+- Record an explicit opt-in as `marketing_granted`, with a marketing purpose
+  and the version of the opt-in wording. The default is off. Leaving the box
+  clear must allow registration and must never create a grant. Record a later
+  withdrawal as `marketing_withdrawn` with a reference to the grant, stop
+  future promotional sends, and preserve the history subject to applicable
+  retention and deletion rules. Allow a new opt-in only after a fresh choice.
+- Use server-generated event IDs and timestamps. Derive current marketing
+  permission from ordered grant and withdrawal events. Make retries idempotent
+  and restrict access to audit records. Collect only what is needed to audit the
+  action, and establish the legal basis and retention period for keeping it.
+- Keep an immutable policy version history with document type, version, locale,
+  exact published text, effective date, and supersession date where applicable.
+  Archive the marketing wording by version and locale as well. Establish when
+  to request a new acknowledgement, acceptance, or opt-in after changes.
+
+### Launch blockers
+
+- [ ] Confirm which Curaçao privacy legislation and other rules apply, including
+  the Landsverordening bescherming persoonsgegevens where applicable. [Official Curaçao publication reference](https://www.cbs.cw/landsverordening-bescherming-persoonsgegevens)
+- [ ] Confirm the data controller's legal identity, address, and public privacy contact details.
+- [ ] Approve legal bases per purpose, data minimization, matching rules, and visibility of contact information.
+- [ ] Set retention periods for operational records, consent events, logs, and backups.
+- [ ] Review hosting, service providers, transfer locations, and international transfer safeguards.
+- [ ] Define procedures for access, correction, deletion, account closure, consent withdrawal, and complaints.
+- [ ] Confirm minimum user age and eligibility and verification rules.
+- [ ] Set employer credit and payment terms, including billing, cancellations, and refunds.
+- [ ] Complete final legal review, including dispute and liability terms, and approve versioned publication.
+- [ ] Complete final translation review in all four languages, including native Papiamentu review.
+- [ ] Verify secure integration, rights workflows, audit events, and marketing suppression before enabling live registration.
+
+### Step 005 manual acceptance
+
+The job seeker and employer previews passed manual checks for desktop and
+mobile layouts, opening and closing the privacy and terms dialogs, scrolling
+the policies, and retaining form values after closing the dialogs. Both
+previews passed checks for the required acknowledgements and separate,
+unchecked-by-default marketing consent. Valid sample entries could be checked
+with marketing left unchecked.
+
+Employer network inspection showed no requests during validation. Browser
+storage was empty after the preview checks, including local storage, session
+storage, IndexedDB, and cookies.
+
+The reported Chrome DevTools console message was verified manually. Chrome
+DevTools attempted workspace discovery at
+`http://localhost:8080/.well-known/appspecific/com.chrome.devtools.json`.
+The site's `connect-src 'none'` directive blocked the browser-generated request
+as intended. No Content Security Policy exception is needed.
+[Chrome DevTools workspace discovery documentation](https://developer.chrome.com/docs/devtools/automatic-workspaces)
+
+### Additional pre-launch verification
+
+- [ ] Complete an accessibility review of both previews and both standalone
+  policies, including keyboard and screen-reader checks for dialog focus,
+  Escape dismissal, focus return, scrolling, and validation announcements.
+- [ ] Review layouts and interactions on additional real devices and browsers.
+- [ ] Check network, storage, and console behavior in both previews across the
+  supported browsers, including policy inspection, language switching,
+  validation, and leaving the page. Ordinary navigation to a standalone policy
+  loads the page and its local assets.
+- [ ] Complete the legal and translation reviews listed under Launch blockers
+  before publishing final policies or opening registration.
+
 ## Deployment
 
 The GitHub Pages source is the repository root on `main`. The `CNAME` file sets the custom domain to `horecamatch.online`. Check the repository's **Actions** tab for the Pages deployment result after pushing to `main`.

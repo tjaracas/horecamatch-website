@@ -14,6 +14,7 @@ function initializeLanguage(select, update) {
       url.searchParams.set("lang", select.value);
       link.href = url.href;
     }
+    updateLegalLabels(select.value);
     update();
   }
 

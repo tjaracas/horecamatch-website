@@ -22,7 +22,7 @@ const optionValues = { ...sharedOptions, ...preview.options };
 const language = document.querySelector("#language");
 const form = document.querySelector("#registration-preview");
 const feedback = form.querySelector(".preview-feedback");
-const fields = preview.fields.map((id) => document.getElementById(id));
+const fields = [...preview.fields, "privacyRead", "termsAccepted"].map((id) => document.getElementById(id));
 const positionInputs = [];
 const optionLabels = {};
 let feedbackKey;
@@ -90,6 +90,9 @@ function fieldError(field) {
       return field.validity.typeMismatch ? "emailInvalid" : "";
     case "website":
       return !field.value || isWebsiteAddress(field.value) ? "" : "websiteInvalid";
+    case "privacyRead":
+    case "termsAccepted":
+      return field.checked ? "" : field.id + "Required";
     case "positions":
       return positionInputs.some((checkbox) => checkbox.checked) ? "" : "positionRequired";
     default:
@@ -117,7 +120,7 @@ function showFieldError(field, key) {
       control.removeAttribute("aria-describedby");
     }
   }
-  error.textContent = key ? currentCopy()[key] : "";
+  error.textContent = key ? currentCopy()[key] ?? legalLabels[language.value][key] : "";
   error.hidden = !key;
 }
 
@@ -164,7 +167,7 @@ form.addEventListener("submit", (event) => {
 form.querySelector("#check-preview").addEventListener("click", checkPreview);
 form.addEventListener("input", (event) => {
   const control = event.target;
-  const field = control.type === "checkbox" ? document.getElementById("positions") : control;
+  const field = positionInputs.includes(control) ? document.getElementById("positions") : control;
   if (control.hasAttribute("aria-invalid")) showFieldError(field, fieldError(field));
   showFeedback("");
 });
