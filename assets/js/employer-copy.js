@@ -3,7 +3,7 @@
 const employerPreview = {
   fields: [
     "companyName", "businessType", "firstName", "lastName", "whatsapp", "email",
-    "location", "employeeCount", "positions", "urgency", "communicationLanguage", "website",
+    "location", "employeeCount", "positions", "customPosition", "urgency", "communicationLanguage", "website",
   ],
   options: {
     businessType: ["restaurant", "hotel_resort", "bar_pub", "beach_club", "cafe_coffee_shop", "catering", "food_truck", "bakery", "other"],
@@ -12,6 +12,8 @@ const employerPreview = {
   },
   copy: {
     en: {
+      customPosition: "Please specify the position",
+      customPositionRequired: "Enter the position you are looking for.",
       heading: "Employer pre-registration",
       lead: "Free pre-registration with no obligation",
       companyName: "Company name",
@@ -36,6 +38,8 @@ const employerPreview = {
       },
     },
     nl: {
+      customPosition: "Specificeer de functie",
+      customPositionRequired: "Vul de functie in waarvoor je personeel zoekt.",
       heading: "Voorregistratie voor werkgevers",
       lead: "Gratis en vrijblijvende voorregistratie",
       companyName: "Bedrijfsnaam",
@@ -60,6 +64,8 @@ const employerPreview = {
       },
     },
     es: {
+      customPosition: "Especifica el puesto",
+      customPositionRequired: "Introduce el puesto que necesitas cubrir.",
       heading: "Preinscripción para empleadores",
       lead: "Preinscripción gratuita y sin compromiso",
       companyName: "Nombre de la empresa",
@@ -84,6 +90,8 @@ const employerPreview = {
       },
     },
     pap: {
+      customPosition: "Spesifiká e puesto",
+      customPositionRequired: "Yena e puesto pa kua bo ta buska personal.",
       heading: "Pre-registrashon pa dunadó di trabou",
       lead: "Pre-registrashon gratis i sin kompromiso",
       companyName: "Nòmber di kompania",

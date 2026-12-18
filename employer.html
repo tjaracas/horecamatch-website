@@ -96,6 +96,14 @@
         <p class="field-hint" id="positions-hint" data-copy="positionsHint">Select at least one position.</p>
         <div id="positions" class="position-grid"></div>
         <p class="field-error" id="positions-error" hidden></p>
+        <div id="custom-position-field" hidden>
+          <label for="customPosition">
+            <span data-copy="customPosition">Please specify the position</span>
+            <span aria-hidden="true">*</span>
+          </label>
+          <input id="customPosition" type="text" maxlength="100" disabled>
+          <p class="field-error" id="customPosition-error" hidden></p>
+        </div>
       </fieldset>
 
       <div class="field-grid preferences">

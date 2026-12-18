@@ -95,6 +95,26 @@ for (const [group, values] of Object.entries(optionValues)) {
   }
 }
 
+const customPosition = document.getElementById("customPosition");
+
+function syncCustomPosition() {
+  if (!customPosition) return;
+  const selected = positionInputs.some(
+    input => input.value === "other" && input.checked
+  );
+  document.getElementById("custom-position-field").hidden = !selected;
+  customPosition.disabled = !selected;
+  customPosition.required = selected;
+  if (!selected) {
+    customPosition.value = "";
+    showFieldError(customPosition, "");
+  }
+}
+
+for (const input of positionInputs) {
+  input.addEventListener("change", syncCustomPosition);
+}
+
 function currentCopy() {
   const base = registrationCopy[language.value];
   const overrides = preview.copy?.[language.value];
@@ -134,6 +154,9 @@ function fieldError(field) {
     case "privacyRead":
     case "termsAccepted":
       return field.checked ? "" : field.id + "Required";
+    case "customPosition":
+      return field.disabled || field.value.trim()
+        ? "" : "customPositionRequired";
     case "positions":
       return positionInputs.some((checkbox) => checkbox.checked) ? "" : "positionRequired";
     default:
@@ -253,6 +276,9 @@ function localIntakePayload() {
     common.availability = value("availability");
     common.employment_status = value("employmentStatus");
   } else {
+    if (common.positions.includes("other")) {
+      common.custom_position = value("customPosition").trim();
+    }
     common.company_name = value("companyName");
     common.business_type = value("businessType");
     common.location = value("location");
@@ -544,6 +570,7 @@ window.addEventListener("pagehide", () => {
   if (passwordConfirmation) passwordConfirmation.value = "";
   if (emailInput) emailInput.value = "";
   form.reset();
+  syncCustomPosition();
   for (const field of fields) showFieldError(field, "");
   showFeedback("");
 });
