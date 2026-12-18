@@ -12,6 +12,7 @@ const employerPreview = {
   },
   copy: {
     en: {
+    registrationHelp: "Need help registering?",
       customPosition: "Please specify the position",
       customPositionRequired: "Enter the position you are looking for.",
       heading: "Employer pre-registration",
@@ -38,6 +39,7 @@ const employerPreview = {
       },
     },
     nl: {
+    registrationHelp: "Hulp nodig bij het registreren?",
       customPosition: "Specificeer de functie",
       customPositionRequired: "Vul de functie in waarvoor je personeel zoekt.",
       heading: "Voorregistratie voor werkgevers",
@@ -64,6 +66,7 @@ const employerPreview = {
       },
     },
     es: {
+    registrationHelp: "¿Necesitas ayuda para registrarte?",
       customPosition: "Especifica el puesto",
       customPositionRequired: "Introduce el puesto que necesitas cubrir.",
       heading: "Preinscripción para empleadores",
@@ -90,6 +93,7 @@ const employerPreview = {
       },
     },
     pap: {
+    registrationHelp: "Bo mester yudansa pa registrá?",
       customPosition: "Spesifiká e puesto",
       customPositionRequired: "Yena e puesto pa kua bo ta buska personal.",
       heading: "Pre-registrashon pa dunadó di trabou",
